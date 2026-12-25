@@ -125,6 +125,12 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .send{margin-top:1.25rem}.send .btn{width:100%}
 .send p{margin-top:.75rem;color:var(--pale);font-size:var(--t5)}
 
+/* 費用試算 */
+.tool [hidden]{display:none}
+.est{border:1px solid var(--line-d);border-radius:.4rem;padding:clamp(1.25rem,3vw,2rem);background:var(--navy-2)}
+.est p{color:var(--pale)}.est .sumup{font:700 var(--t2)/1.4 var(--kai);color:var(--gold)}
+.est #c-tip{margin-top:.75rem;color:#fff}.est .btn{width:100%;margin-top:1.25rem}.est .fine{margin-top:.75rem;font-size:var(--t5)}
+
 /* 問答與須知 */
 .two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2rem clamp(2rem,6vw,6rem)}
 details{border-bottom:1px solid var(--line-l)}

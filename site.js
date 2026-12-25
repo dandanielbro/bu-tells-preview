@@ -25,6 +25,7 @@ const form=document.querySelector('#msg-form');
 if(form){
   const out=document.querySelector('#msg-out'),st=document.querySelector('#msg-status'),box=document.querySelector('#parts'),btn=document.querySelector('#msg-go');
   const PARTS={'婚禮紀錄':['迎娶','儀式','午宴','晚宴'],'主題寫真':['棚拍','外拍','有寵物同行'],'雙人寫真':['棚拍','外拍'],'全家福':['棚拍','外拍','有寵物同行'],'校園畢業照':['個人','好友','班級或社團'],'活動紀錄':['生日派對','聚會','商業活動']};
+  let est=''; // 從費用試算帶過來的金額，改了拍攝類型、內容或人數就清掉
   const v=n=>(form.elements[n]?.value||'').trim();
   const parts=()=>{
     const p=PARTS[v('type')]||[];box.hidden=!p.length;
@@ -35,6 +36,7 @@ if(form){
     const d=v('date').split('-');
     return ['嗨阿卜，我在網站上看到你的作品，想詢問拍攝。','',
       `想拍：${v('type')}${pt?`（${pt}）`:''}`,
+      est?`網站試算：${est}`:null,
       `日期：${d.length===3?`${+d[0]}/${+d[1]}/${+d[2]}`:'還沒確定'}`,
       `地點：${v('place')||'想一起討論'}`,
       v("people")?`人數：${v("people")}`:null,
@@ -42,8 +44,8 @@ if(form){
       '想了解檔期和報價，謝謝！'].filter(x=>typeof x==='string'&&x!==null).join('\n');
   };
   const draw=()=>{out.textContent=text();st.textContent=st.dataset.idle};
-  form.addEventListener('change',e=>{if(e.target.name==='type')parts();draw()});
-  form.addEventListener('input',draw);form.addEventListener('submit',e=>e.preventDefault());
+  form.addEventListener('change',e=>{if(['type','part','people'].includes(e.target.name))est='';if(e.target.name==='type')parts();draw()});
+  form.addEventListener('input',e=>{if(e.target.name==='people')est='';draw()});form.addEventListener('submit',e=>e.preventDefault());
   btn.addEventListener('click',()=>{
     // 先複製，再由連結本身開啟 IG
     const ok=()=>st.textContent='已複製。到 IG 對話框貼上就能送出。';
@@ -52,6 +54,29 @@ if(form){
     navigator.clipboard?.writeText?navigator.clipboard.writeText(text()).then(ok,no):no();
   });
   parts();draw();
+  // 費用試算：價格來自網站設定，帶進訊息時一起填好類型、方案和人數
+  const cf=document.querySelector('#calc-form');
+  if(cf){
+    const $=s=>document.querySelector(s),data=JSON.parse(cf.dataset.calc),ty=$('#c-type'),row=$('#c-row'),pp=$('#c-people'),money=n=>'NT$'+n.toLocaleString('en-US');
+    const now=()=>{const s=data[ty.value],x=s.rows[row.value],n=Math.min(50,Math.max(1,Math.floor(+pp.value)||1));return {s,x,n,sum:x.n?money(x.per?x.n*n:x.n)+(x.from?' 起':''):'另行報價'}};
+    const rows=()=>row.replaceChildren(...data[ty.value].rows.map((x,i)=>new Option(x.label,i)));
+    const show=()=>{
+      const {s,x,n,sum}=now();$('#c-people-box').hidden=!x.per;
+      $('#c-sum').textContent=sum;
+      $('#c-how').textContent=x.per?`${n} 人 × ${money(x.n)}`:x.n?(x.from?'這是起價，會依內容和時數報價。':'一組的價格'):'私訊說明人數和需求，由阿卜報價。';
+      $('#c-extra').textContent=(x.label==='棚拍'?'棚租、交通費':x.label==='外拍'||s.group!=='portrait'?'門票、交通費':'棚租、門票、交通費')+'另計'+(s.group==='portrait'?'，不含妝髮與服裝租借。':'。');
+      $('#c-tip').hidden=!(x.per&&n===2);
+    };
+    ty.addEventListener('change',()=>{rows();show()});row.addEventListener('change',show);pp.addEventListener('input',show);
+    pp.addEventListener('change',()=>{pp.value=now().n;show()});cf.addEventListener('submit',e=>e.preventDefault());
+    $('#c-go').addEventListener('click',()=>{
+      const {s,x,n,sum}=now();form.elements.type.value=s.name;parts();
+      const c=[...form.querySelectorAll('[name=part]')].find(i=>i.value===x.label);if(c)c.checked=true;
+      form.elements.people.value=x.per?`${n} 人`:/人/.test(x.label)&&!c?x.label:'';
+      est=x.n?sum:'';draw();
+    });
+    rows();show();
+  }
 }
 // 手機底部按鈕：離開開場後出現，看到訊息小幫手時收起
 const bar=document.querySelector('.bar');
