@@ -34,7 +34,7 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .top{position:absolute;inset:0 0 auto;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem);padding-block:1rem}
 .logo{display:flex;align-items:center;gap:.6rem;margin-right:auto;font:700 var(--t3)/1.2 var(--kai);text-decoration:none;white-space:nowrap;min-height:2.75rem}
-.logo svg{width:2rem;height:2rem;flex:none}
+.logo img{width:3.5rem;height:3.5rem;flex:none;border-radius:50%}
 .nav{display:flex;gap:clamp(1rem,2.5vw,2.25rem)}
 .nav a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold)}
@@ -130,7 +130,7 @@ details p{padding-bottom:1.25rem;color:var(--soft);max-width:36em}
 .about{max-width:46rem}.about p{margin-top:1.25rem;color:var(--pale)}
 
 footer{border-top:1px solid var(--line-d);padding-block:3rem;color:var(--pale)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem 3rem}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}.seal{width:6rem;height:6rem;border-radius:50%}.seal+div{margin-right:auto}
 footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}footer nav a{padding-block:.5rem}
 .bar{display:none}
 
