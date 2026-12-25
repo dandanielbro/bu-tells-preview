@@ -75,12 +75,12 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .svc b{font-weight:500;color:var(--ink);text-decoration:underline}
 
 /* 作品 */
-.works{margin-top:3rem;border-top:1px solid var(--line-d)}
-.works a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:.5rem 2rem;align-items:baseline;padding-block:1.75rem;border-bottom:1px solid var(--line-d);text-decoration:none}
-.works .ph{aspect-ratio:3/2;grid-column:1/-1}
-.works h3{font-size:var(--t2)}
-.works p{color:var(--pale)}.works span{color:var(--gold)}
-.works a:hover h3{color:var(--gold)}
+.works{margin-top:3rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.5rem}
+.works article{display:flex;flex-direction:column;align-items:flex-start}.works .ig,.works .ph{width:100%}
+.works .ph{aspect-ratio:4/5}
+.ig iframe{display:block;width:100%;height:36rem;border:0;border-radius:.4rem;background:#fff}.ig.off{display:none}
+.works h3{font-size:var(--t2);margin-top:1.25rem}
+.works p{color:var(--pale);margin-top:.4rem}.works .more{color:var(--gold);justify-self:start}
 
 /* 流程 */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;counter-reset:s}
@@ -142,7 +142,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}footer nav a{padding-bl
   .svc,.two,.tool{grid-template-columns:1fr}
   .svc li:first-child .ph{height:auto;aspect-ratio:4/5}
   .steps{grid-template-columns:1fr 1fr}.sum{grid-template-columns:1fr}
-  .works a,.prices>li{grid-template-columns:1fr}
+  .works,.prices>li{grid-template-columns:1fr}.works article{margin-bottom:2.5rem}
   .trio{grid-template-columns:1fr 1fr}.trio>:first-child{grid-column:1/-1}.trio>:first-child{aspect-ratio:3/2}
   .bar{display:block;position:fixed;inset:auto 0 0;z-index:9;padding:.6rem var(--x) calc(.6rem + env(safe-area-inset-bottom));background:var(--navy);border-top:1px solid var(--line-d);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
   .bar.on{transform:none;visibility:visible}.bar .btn{width:100%;min-height:3rem}

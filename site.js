@@ -11,6 +11,15 @@ if(hero){
     const t=document.querySelector('#f-type');if(t){t.value=x.dataset.type;t.dispatchEvent(new Event('change',{bubbles:true}))}
   }));
 }
+// IG 貼文：依 IG 回報的高度調整外框；沒有回報（貼文刪除、被擋）就收起，留下文字與連結
+document.querySelectorAll('.ig iframe').forEach(f=>{
+  let ok=false;
+  addEventListener('message',e=>{
+    if(e.origin!=='https://www.instagram.com'||e.source!==f.contentWindow)return;
+    try{const d=typeof e.data==='string'?JSON.parse(e.data):e.data,h=+d.details?.height;if(d.type==='MEASURE'&&h>200){ok=true;f.style.height=Math.min(h,1200)+'px';f.parentElement.classList.remove('off')}}catch{}
+  });
+  f.addEventListener('load',()=>setTimeout(()=>{if(!ok)f.parentElement.classList.add('off')},10000));
+});
 // 訊息小幫手：全部在瀏覽器裡組字，不會送出或儲存
 const form=document.querySelector('#msg-form');
 if(form){
