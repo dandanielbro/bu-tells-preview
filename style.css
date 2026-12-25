@@ -109,8 +109,15 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .tool label,.tool legend{display:block;font-weight:500;padding:0}
 .tool .full{grid-column:1/-1}
 .tool fieldset{border:0;margin:0;padding:0}
-.tool input:not([type=checkbox]),.tool select,.tool textarea{width:100%;min-height:3rem;margin-top:.35rem;padding:.6rem .8rem;border:1px solid rgba(201,208,226,.55);border-radius:.4rem;background:var(--navy-2);color:#fff;font:400 1rem/1.6 var(--sans);color-scheme:dark}
+.tool input:not([type=checkbox]),.tool select,.tool textarea{width:100%;min-height:3.125rem;margin-top:.35rem;padding:.6rem .8rem;border:1px solid rgba(201,208,226,.55);border-radius:.4rem;background:var(--navy-2);color:#fff;font:400 1rem/1.6 var(--sans);color-scheme:dark}
 .tool ::placeholder{color:#a9b3cc}
+/* Safari 會替選單和日期加上自己的漸層外觀，這裡拿掉，改用網站的箭頭 */
+.tool select,.tool input[type=date]{-webkit-appearance:none;appearance:none}
+.tool input[type=date]::-webkit-date-and-time-value{text-align:left}
+.tool select{padding-right:3rem;cursor:pointer;text-overflow:ellipsis;background:var(--navy-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23dfc9a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center/1rem}
+.tool select option{background:var(--navy-2);color:#fff}
+.tool input:not([type=checkbox]),.tool select,.tool textarea{transition:border-color .2s}
+.tool input:not([type=checkbox]):hover,.tool select:hover,.tool textarea:hover{border-color:var(--gold)}
 .parts{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:.35rem}
 .parts label{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:400}
 .parts input{width:1.2rem;height:1.2rem;accent-color:var(--gold)}
