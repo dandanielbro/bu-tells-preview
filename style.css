@@ -125,6 +125,9 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .send{margin-top:1.25rem}.send .btn{width:100%}
 .send p{margin-top:.75rem;color:var(--pale);font-size:var(--t5)}
 
+#add-date{min-height:2.75rem;margin-top:.25rem;padding:0;border:0;background:none;color:var(--gold);font:500 1rem/1.6 var(--sans);cursor:pointer}#add-date:hover{text-decoration:underline;text-underline-offset:.25em}
+.steps a{color:var(--ink)}
+
 /* 費用試算 */
 .tool [hidden]{display:none}
 .est{border:1px solid var(--line-d);border-radius:.4rem;padding:clamp(1.25rem,3vw,2rem);background:var(--navy-2)}

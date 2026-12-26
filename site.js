@@ -27,25 +27,35 @@ if(form){
   const PARTS={'婚禮紀錄':['迎娶','儀式','午宴','晚宴'],'主題寫真':['棚拍','外拍','有寵物同行'],'雙人寫真':['棚拍','外拍'],'全家福':['棚拍','外拍','有寵物同行'],'校園畢業照':['個人','好友','班級或社團'],'活動紀錄':['生日派對','聚會','商業活動']};
   let est=''; // 從費用試算帶過來的金額，改了拍攝類型、內容或人數就清掉
   const v=n=>(form.elements[n]?.value||'').trim();
+  const $w=document.querySelector('#with-box'),add=document.querySelector('#add-date');
+  const dates=()=>[...new Set([...form.querySelectorAll('[name=date]')].map(i=>i.value).filter(Boolean))].sort().map(d=>d.split('-').map(Number).join('/'));
   const parts=()=>{
+    $w.hidden=/婚|活動/.test(v('type')); // 婚禮、登記、求婚、活動不問攜伴
     const p=PARTS[v('type')]||[];box.hidden=!p.length;
     box.querySelector('.parts').replaceChildren(...p.map(t=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.name='part';i.value=t;l.append(i,t);return l}));
   };
   const text=()=>{
     const pt=[...form.querySelectorAll('[name=part]:checked')].map(i=>i.value).join('、');
-    const d=v('date').split('-');
+    const d=dates();
     return ['嗨阿卜，我在網站上看到你的作品，想詢問拍攝。','',
       `想拍：${v('type')}${pt?`（${pt}）`:''}`,
       est?`網站試算：${est}`:null,
-      `日期：${d.length===3?`${+d[0]}/${+d[1]}/${+d[2]}`:'還沒確定'}`,
+      `${d.length>1?'候選日期':'日期'}：${d.join('、')||'還沒確定'}`,
+      v('time')?`預計時段：${v('time')}`:null,
       `地點：${v('place')||'想一起討論'}`,
       v("people")?`人數：${v("people")}`:null,
+      $w.hidden?null:`是否攜伴：${v("with")}`,
       v("mood")?`想要的感覺：${v("mood")}`:null,'',
       '想了解檔期和報價，謝謝！'].filter(x=>typeof x==='string'&&x!==null).join('\n');
   };
   const draw=()=>{out.textContent=text();st.textContent=st.dataset.idle};
   form.addEventListener('change',e=>{if(['type','part','people'].includes(e.target.name))est='';if(e.target.name==='type')parts();draw()});
   form.addEventListener('input',e=>{if(e.target.name==='people')est='';draw()});form.addEventListener('submit',e=>e.preventDefault());
+  // 候選日期：最多 5 個，沒填的不會放進訊息
+  add.addEventListener('click',()=>{
+    const n=form.querySelectorAll('[name=date]').length+1,i=document.createElement('input');
+    i.type='date';i.name='date';i.setAttribute('aria-label',`候選日期 ${n}`);add.before(i);i.focus();add.hidden=n>=5;
+  });
   btn.addEventListener('click',()=>{
     // 先複製，再由連結本身開啟 IG
     const ok=()=>st.textContent='已複製。到 IG 對話框貼上就能送出。';
