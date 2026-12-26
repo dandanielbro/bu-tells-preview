@@ -20,6 +20,13 @@ document.querySelectorAll('.ig iframe').forEach(f=>{
   });
   f.addEventListener('load',()=>setTimeout(()=>{if(!ok)f.parentElement.classList.add('off')},10000));
 });
+// 連到收合的方案時（例如 portrait/#duo），直接打開
+const openHash=e=>{
+  const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1))),d=t&&t.querySelector(':scope>details');
+  if(d)d.open=true;
+  if(t&&(d||e.type==='load'))t.scrollIntoView({behavior:'instant'}); // 剛載入或打開方案時，平滑捲動會中斷，所以直接捲過去
+};
+addEventListener('load',openHash);addEventListener('hashchange',openHash);
 // 訊息小幫手：全部在瀏覽器裡組字，不會送出或儲存
 const form=document.querySelector('#msg-form');
 if(form){
@@ -83,6 +90,7 @@ if(form){
       const {s,x,n,sum}=now();form.elements.type.value=s.name;parts();
       const c=[...form.querySelectorAll('[name=part]')].find(i=>i.value===x.label);if(c)c.checked=true;
       form.elements.people.value=x.per?`${n} 人`:/人/.test(x.label)&&!c?x.label:'';
+      if(form.elements.people.value)document.querySelector('#extra').open=true;
       est=x.n?sum:'';draw();
     });
     rows();show();

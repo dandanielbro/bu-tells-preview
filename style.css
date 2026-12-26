@@ -11,10 +11,10 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--navy);color:#fff;font:400 var(--t4)/1.85 var(--sans);line-break:strict}
 img{display:block;width:100%;height:auto}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--kai);font-weight:700;line-height:1.3;text-wrap:balance}
-h1{font-size:var(--t1);line-height:1.18}h2{font-size:var(--t2)}h3{font-size:var(--t3)}
+h1,h2,h3,h4{font-family:var(--kai);font-weight:700;line-height:1.3;text-wrap:balance}
+h1{font-size:var(--t1);line-height:1.18}h2{font-size:var(--t2)}h3{font-size:var(--t3)}h4{font-size:1.25rem}
 p{text-wrap:pretty}
 .seg{display:inline-block}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
@@ -82,6 +82,8 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .works h3{font-size:var(--t2);margin-top:1.25rem}
 .works p{color:var(--pale);margin-top:.4rem}.works .more{color:var(--gold);justify-self:start}
 
+.swipe{display:none}
+
 /* 流程 */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;counter-reset:s}
 .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:1rem}
@@ -90,11 +92,17 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 
 /* 價目 */
 .prices{margin-top:2.5rem;border-top:2px solid currentColor}
-.prices>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 3rem;padding-block:1.75rem;border-bottom:1px solid var(--line-l);scroll-margin-top:1rem}
-.prices small{display:block;color:var(--soft);font-size:var(--t4)}
+.prices>li{border-bottom:1px solid var(--line-l);scroll-margin-top:1rem}
+.prices details{border:0}
+.prices summary,.prices .row{display:flex;align-items:center;gap:1rem;padding-block:1.1rem;font-weight:400}
+.prices summary>span,.prices .row>span{flex:1}.prices b{white-space:nowrap}
+.prices .row::after{content:"＋";visibility:hidden}
+.prices small{display:block;color:var(--soft);font-size:1rem;line-height:1.6}
+.prices dl{max-width:36rem}
 .prices dl div{display:flex;justify-content:space-between;gap:1rem;padding-block:.2rem}
 .prices dd{font-weight:700;white-space:nowrap}
-.prices dl+p{margin-top:.6rem;color:var(--soft)}
+.prices details>p{padding-top:.5rem}.prices details>dl:last-child{padding-bottom:1.25rem}
+.pg{margin-top:3rem}.pg+.prices{margin-top:.75rem}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3rem;margin-top:2.5rem}
 .sum a{display:flex;justify-content:space-between;gap:1rem;padding-block:.9rem;border-bottom:1px solid var(--line-l);text-decoration:none}
 .sum a:hover{border-color:var(--ink)}
@@ -121,6 +129,8 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .parts{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:.35rem}
 .parts label{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:400}
 .parts input{width:1.2rem;height:1.2rem;accent-color:var(--gold)}
+.extra{border:1px solid var(--line-d);border-radius:.4rem;padding-inline:1rem}.extra summary{font-weight:500}
+.extra .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;padding-bottom:1.25rem}
 .bubble{background:#fff;color:var(--ink);border-radius:1.4rem 1.4rem .3rem 1.4rem;padding:1.25rem 1.5rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:12rem}
 .send{margin-top:1.25rem}.send .btn{width:100%}
 .send p{margin-top:.75rem;color:var(--pale);font-size:var(--t5)}
@@ -143,6 +153,8 @@ summary::after{content:"＋";flex:none}details[open] summary::after{content:"－
 details p{padding-bottom:1.25rem;color:var(--soft);max-width:36em}
 .rules div{display:grid;grid-template-columns:8em 1fr;gap:1rem;padding-block:.9rem;border-bottom:1px solid var(--line-l)}
 .rules dt{font-weight:700}
+.key{margin-bottom:1rem}.key li{padding:.7rem 0 .7rem 1rem;border-left:3px solid var(--ink);font-weight:700}
+details .rules{padding-bottom:1rem}details .rules div:last-child{border:0}
 .about{max-width:46rem}.about p{margin-top:1.25rem;color:var(--pale)}
 
 footer{border-top:1px solid var(--line-d);padding-block:3rem;color:var(--pale)}
@@ -158,14 +170,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}footer nav a{padding-bl
   .svc,.two,.tool{grid-template-columns:1fr}
   .svc li:first-child .ph{height:auto;aspect-ratio:4/5}
   .steps{grid-template-columns:1fr 1fr}.sum{grid-template-columns:1fr}
-  .works,.prices>li{grid-template-columns:1fr}.works article{margin-bottom:2.5rem}
+  .swipe{display:inline}
+  .works{display:flex;gap:1rem;margin-inline:calc(var(--x)*-1);padding-inline:var(--x);scroll-padding-inline:var(--x);overflow-x:auto;scroll-snap-type:x mandatory}
+  .works article{flex:0 0 84%;scroll-snap-align:start}
   .trio{grid-template-columns:1fr 1fr}.trio>:first-child{grid-column:1/-1}.trio>:first-child{aspect-ratio:3/2}
   .bar{display:block;position:fixed;inset:auto 0 0;z-index:9;padding:.6rem var(--x) calc(.6rem + env(safe-area-inset-bottom));background:var(--navy);border-top:1px solid var(--line-d);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
   .bar.on{transform:none;visibility:visible}.bar .btn{width:100%;min-height:3rem}
   footer{padding-bottom:7rem}
 }
 @media(max-width:30rem){
-  .steps,.tool form{grid-template-columns:1fr}
+  .steps,.tool form,.extra .grid{grid-template-columns:1fr}
   .rules div{grid-template-columns:1fr;gap:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
