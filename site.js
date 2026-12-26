@@ -100,6 +100,14 @@ if(form){
 const bar=document.querySelector('.bar');
 if(bar&&'IntersectionObserver' in window){
   const seen=new Map();
-  const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));bar.classList.toggle('on',![...seen.values()].some(Boolean))});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));bar.classList.toggle('on',![...seen.values()].some(Boolean));
+    document.querySelector('.totop')?.classList.toggle('asking',!!seen.get(document.querySelector('#ask'))&&!seen.get(document.querySelector('footer')))});
   document.querySelectorAll('.hero,#ask,footer').forEach(e=>io.observe(e));
+}
+// 回到最上面：往下滑過開場才出現
+const top1=document.querySelector('.totop');
+if(top1){
+  const f=()=>top1.classList.toggle('on',scrollY>innerHeight*.75);
+  addEventListener('scroll',f,{passive:true});f();
+  top1.addEventListener('click',()=>{scrollTo({top:0});document.querySelector('.logo').focus({preventScroll:true})});
 }
